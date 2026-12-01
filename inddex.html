@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ขอโทษนะครับพี่ 🤍</title>
+    <!-- โหลด Tailwind CSS สำหรับตกแต่งดีไซน์ให้สวยงามและรองรับมือถือ -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- โหลดฟอนต์ภาษาไทยน่ารักๆ (Mali และ Prompt) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- โหลด Canvas Confetti สำหรับเอฟเฟกต์พลุหัวใจเวลาดีกัน -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        /* ตั้งค่าฟอนต์หลักและการป้องกันการคลุมดำข้อความโดยไม่ตั้งใจ */
+        body {
+            font-family: 'Mali', 'Prompt', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* อนิเมชั่นหัวใจลอยขึ้นด้านบนเป็นพื้นหลัง */
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0.5);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        .floating-heart {
+            position: fixed;
+            bottom: -50px;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatUp linear infinite;
+        }
+
+        /* อนิเมชั่นเด้งดึ๋งน่ารักๆ สำหรับอิโมจิ */
+        @keyframes bounceSlow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-bounce-slow {
+            animation: bounceSlow 2.5s infinite ease-in-out;
+        }
+
+        /* สไตล์ปุ่มหนี ให้เคลื่อนที่อย่างนุ่มนวลและมีแรงเด้ง */
+        .runaway-btn {
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-pink-100 via-rose-100 to-purple-100 min-h-screen flex items-center justify-center p-4 relative">
+
+    <!-- พื้นที่สำหรับหัวใจลอยพื้นหลัง (สร้างด้วย JavaScript) -->
+    <div id="hearts-container"></div>
+
+    <!-- กล่องการ์ดหลักตรงกลางหน้าจอ -->
+    <div id="main-card" class="bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl p-6 sm:p-10 max-w-md w-full text-center relative z-10 border-4 border-pink-200 transition-all duration-500">
+        
+        <!-- แถบแสดงความคืบหน้าของสไลด์ (1/4) ซ่อนไว้ตอนอยู่หน้าปก -->
+        <div id="progress-dots" class="hidden flex justify-center gap-2 mb-6">
+            <span id="dot-1" class="w-8 h-2 rounded-full bg-rose-500 transition-all"></span>
+            <span id="dot-2" class="w-2 h-2 rounded-full bg-pink-200 transition-all"></span>
+            <span id="dot-3" class="w-2 h-2 rounded-full bg-pink-200 transition-all"></span>
+            <span id="dot-4" class="w-2 h-2 rounded-full bg-pink-200 transition-all"></span>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- หน้าปก (Cover): พี่ฟ้าาใส                    -->
+        <!-- ========================================== -->
+        <div id="slide-0" class="slide-section py-4">
+            <div class="w-28 h-28 mx-auto mb-5 bg-gradient-to-tr from-pink-100 to-rose-100 rounded-full flex items-center justify-center shadow-inner animate-bounce-slow border-2 border-pink-200">
+                <span class="text-6xl">💌</span>
+            </div>
+
+            <p class="text-sm text-rose-400 font-semibold mb-2 tracking-wide">ถึงคนพิเศษของต้อง...</p>
+
+            <h1 class="text-4xl sm:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-rose-500 to-pink-500 mb-6 py-2">
+                "พี่ฟ้าาใส"
+            </h1>
+
+            <p class="text-gray-500 text-sm sm:text-base mb-8">
+                ต้องมีอะไรอยากจะบอก กดเปิดอ่านหน่อยนะครับ 🤍
+            </p>
+
+            <button onclick="goToSlide(1)" class="w-full bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-bold py-3.5 px-8 rounded-full shadow-lg transform transition duration-200 hover:scale-105 active:scale-95 text-base sm:text-lg cursor-pointer">
+                เปิดอ่านข้อความ 💕
+            </button>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- สไลด์ที่ 1: ข้อความขอโทษ + ปุ่มวิ่งหนี          -->
+        <!-- ========================================== -->
+        <div id="slide-1" class="slide-section hidden">
+            <div class="w-28 h-28 mx-auto mb-4 bg-pink-50 rounded-full flex items-center justify-center shadow-inner animate-bounce-slow">
+                <span id="emoji-1" class="text-6xl">🥺</span>
+            </div>
+
+            <p class="text-gray-700 text-base sm:text-lg mb-6 leading-relaxed font-medium">
+                "ขอโทษนะครับ ผมไม่รู้จะพูดยังใง แต่ว่าอยากดูแลพี่ อยากเห็นพี่มีความสุข บางอย่างผมทำไปโดยที่ผมคิดยังไม่ออก แล้วผมยังคิดมาก ขอโทษสำหรับทุกๆอย่างเเละอยากให้พี่เจอสิ่งดีดี นะครับ🤍"
+            </p>
+
+            <!-- พื้นที่ปุ่มกดเลือก -->
+            <div class="flex flex-col items-center justify-center gap-4 mt-6 relative min-h-[120px]">
+                <!-- ปุ่มที่ 1: ขยายใหญ่ขึ้นเรื่อยๆ -->
+                <button id="s1-yesBtn" onclick="goToSlide(2)" class="bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-bold py-3 px-7 rounded-full shadow-lg transform transition duration-200 hover:scale-105 active:scale-95 text-base sm:text-lg z-20 cursor-pointer">
+                    อยากคุยกับต้องต่อไหม 💕
+                </button>
+
+                <!-- ปุ่มที่ 2: วิ่งหนีได้ -->
+                <button id="s1-noBtn" onmouseover="moveButton('s1')" onclick="moveButton('s1')" ontouchstart="moveButton('s1')" class="runaway-btn bg-gray-200 hover:bg-gray-300 text-gray-600 font-semibold py-2.5 px-6 rounded-full shadow text-sm sm:text-base z-10 cursor-pointer">
+                    ไม่อยากคุยกับต้องต่อ 😢
+                </button>
+            </div>
+            
+            <p id="s1-hint" class="text-xs text-rose-400 mt-4 h-4 font-medium"></p>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- สไลด์ที่ 2: กล่องข้อความให้พิมพ์สิ่งที่อยากบอก   -->
+        <!-- ========================================== -->
+        <div id="slide-2" class="slide-section hidden">
+            <div class="w-24 h-24 mx-auto mb-4 bg-amber-50 rounded-full flex items-center justify-center shadow-inner animate-bounce-slow">
+                <span class="text-5xl">📝</span>
+            </div>
+
+            <h2 class="text-lg sm:text-xl font-bold text-rose-600 mb-3 leading-relaxed">
+                "อยากบอกอะไรต้องไหม สิ่งที่ตัวเองควรปรับ หรือสิ่งที่ตัวเองไม่ชอบเเล้วอยากบอกต้อง"
+            </h2>
+
+            <div class="text-left mb-5">
+                <textarea id="feedback-input" rows="4" placeholder="พิมพ์บอกต้องตรงนี้ได้เลยนะครับ ต้องพร้อมรับฟังและปรับปรุงทุกอย่าง..." class="w-full border-2 border-pink-200 rounded-2xl p-3.5 text-gray-700 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-rose-400 bg-pink-50/30 resize-none"></textarea>
+                <p class="text-xs text-gray-400 mt-1 text-right">* ข้อความนี้จะถูกบันทึกไว้ส่งให้ต้องพร้อมของขวัญในหน้าสุดท้ายครับ</p>
+            </div>
+
+            <button onclick="saveFeedbackAndNext()" class="w-full bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-bold py-3 px-6 rounded-full shadow-lg transform transition hover:scale-105 active:scale-95 text-base sm:text-lg cursor-pointer">
+                บันทึกและกดต่อไป ➡️
+            </button>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- สไลด์ที่ 3: อ้อนให้ทักหา + ปุ่มวิ่งหนี          -->
+        <!-- ========================================== -->
+        <div id="slide-3" class="slide-section hidden">
+            <div class="w-28 h-28 mx-auto mb-4 bg-pink-50 rounded-full flex items-center justify-center shadow-inner animate-bounce-slow">
+                <span id="emoji-3" class="text-6xl">🥹</span>
+            </div>
+
+            <h2 class="text-2xl sm:text-3xl font-bold text-rose-600 mb-6 leading-relaxed">
+                "ทักหาต้องหน่อย ต้องอยากคุยด้วยยยย"
+            </h2>
+
+            <!-- พื้นที่ปุ่มกดเลือก -->
+            <div class="flex flex-col items-center justify-center gap-4 mt-6 relative min-h-[120px]">
+                <!-- ปุ่มที่ 1: ขยายใหญ่ขึ้นเรื่อยๆ -->
+                <button id="s3-yesBtn" onclick="goToSlide(4)" class="bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-bold py-3 px-8 rounded-full shadow-lg transform transition duration-200 hover:scale-105 active:scale-95 text-base sm:text-lg z-20 cursor-pointer">
+                    ได้พี่จะทักหา 💬💖
+                </button>
+
+                <!-- ปุ่มที่ 2: วิ่งหนีได้ -->
+                <button id="s3-noBtn" onmouseover="moveButton('s3')" onclick="moveButton('s3')" ontouchstart="moveButton('s3')" class="runaway-btn bg-gray-200 hover:bg-gray-300 text-gray-600 font-semibold py-2.5 px-6 rounded-full shadow text-sm sm:text-base z-10 cursor-pointer">
+                    ไม่อยากคุย 🙅‍♀️
+                </button>
+            </div>
+            
+            <p id="s3-hint" class="text-xs text-rose-400 mt-4 h-4 font-medium"></p>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- สไลด์ที่ 4: ให้ของขวัญ + ส่งเข้าอีเมล          -->
+        <!-- ========================================== -->
+        <div id="slide-4" class="slide-section hidden">
+            <div class="w-24 h-24 mx-auto mb-4 bg-rose-100 rounded-full flex items-center justify-center shadow-inner animate-bounce">
+                <span class="text-5xl">🎁</span>
+            </div>
+
+            <h2 class="text-xl sm:text-2xl font-bold text-rose-600 mb-3 leading-relaxed">
+                "เย่ๆๆ พิเศษสำหรับพี่ ให้ของขวัญหนึ่งอย่าง อยากได้อะไรโปรดบอกต้อง ต้องให้ได้ทุกอย่าง"
+            </h2>
+
+            <div class="text-left mb-4">
+                <label class="block text-sm font-semibold text-gray-600 mb-1.5">พิมพ์ของขวัญที่พี่อยากได้ตรงนี้เลยครับ 👇</label>
+                <textarea id="gift-input" rows="3" placeholder="เช่น ชาบู, กระเป๋า, พาไปเที่ยว, หรืออะไรก็ได้ที่พี่อยากได้..." class="w-full border-2 border-rose-200 rounded-2xl p-3.5 text-gray-700 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-rose-400 bg-rose-50/30 resize-none"></textarea>
+            </div>
+
+            <!-- ปุ่มส่งข้อความเข้าอีเมล -->
+            <button id="sendEmailBtn" onclick="sendToEmail()" class="w-full bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-bold py-3.5 px-6 rounded-full shadow-lg transform transition hover:scale-105 active:scale-95 text-base sm:text-lg cursor-pointer flex items-center justify-center gap-2">
+                <span>ส่งข้อความให้ต้องทางเมล 💌</span>
+            </button>
+
+            <!-- กล่องแจ้งเตือนสถานะการส่ง -->
+            <div id="status-box" class="hidden mt-4 p-3 rounded-2xl text-sm font-medium"></div>
+
+            <!-- การ์ดสรุปข้อความและปุ่มคัดลอกสำรอง (เผื่อพี่ฟ้าใสอยากส่งทางแชทโดยตรง) -->
+            <div id="backup-card" class="hidden mt-4 p-4 rounded-2xl bg-pink-50 border-2 border-pink-200 text-left">
+                <p class="text-xs font-bold text-rose-500 mb-1">📋 สรุปข้อความของพี่ฟ้าใส:</p>
+                <p id="summary-preview" class="text-xs text-gray-600 whitespace-pre-line bg-white p-2.5 rounded-xl border border-pink-100 mb-2.5"></p>
+                <button onclick="copySummaryText()" id="copyBtn" class="w-full bg-white hover:bg-pink-100 text-rose-600 border border-rose-300 font-semibold py-2 px-4 rounded-xl text-xs transition cursor-pointer">
+                    คัดลอกข้อความส่งให้ต้องทางแชท 💬
+                </button>
+            </div>
+        </div>
+
+        <!-- Iframe ลับสำหรับส่งฟอร์มเข้าอีเมลโดยไม่เปลี่ยนหน้าเว็บและไม่ติดบล็อก CORS -->
+        <iframe name="hidden_email_frame" id="hidden_email_frame" style="display:none;"></iframe>
+        <form id="real-email-form" action="https://formsubmit.co/natthawutsuprom4@gmail.com" method="POST" target="hidden_email_frame" style="display:none;">
+            <input type="hidden" name="_subject" value="💌 ข้อความตอบกลับจากพี่ฟ้าใส (เว็บง้อของต้อง)">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="1_สิ่งที่พี่อยากบอกต้อง_หรืออยากให้ปรับ" id="form-feedback">
+            <input type="hidden" name="2_ของขวัญที่พี่อยากได้" id="form-gift">
+        </form>
+
+    </div>
+
+    <!-- ========================================== -->
+    <!-- ส่วนควบคุมการทำงาน (JavaScript)              -->
+    <!-- ========================================== -->
+    <script>
+        // ตัวแปรเก็บสถานะปุ่มหนีของสไลด์ 1 และ สไลด์ 3
+        const buttonStates = {
+            s1: { count: 0, scale: 1 },
+            s3: { count: 0, scale: 1 }
+        };
+
+        // ตัวแปรเก็บข้อความจากสไลด์ที่ 2
+        let savedFeedbackText = "";
+
+        // ข้อความอ้อนเวลาพยายามกดปุ่มหนี
+        const pleads = [
+            "กดปุ่มนั้นไม่ได้หรอก กดปุ่มชมพูเถอะนะ 🥺",
+            "ปุ่มนั้นวิ่งหนีไปแล้ว ยอมกดปุ่มแรกเถอะค้าบ 💕",
+            "อย่าใจร้ายกับต้องเลยนะ นะ นะ 😭",
+            "ต้องตั้งใจง้อจริงๆ นะ กดปุ่มชมพูเถอะ 🤍",
+            "หนีเก่งนะปุ่มนี้ กดอีกปุ่มเถอะคนดี 😘"
+        ];
+
+        const emojis = ["🥺", "😢", "😭", "🙏", "😿", "🥹"];
+
+        /**
+         * สร้างหัวใจลอยพื้นหลัง
+         */
+        function createFloatingHearts() {
+            const container = document.getElementById('hearts-container');
+            const heartSymbols = ['🤍', '💕', '💖', '💗', '🌸', '✨'];
+            
+            setInterval(() => {
+                try {
+                    const heart = document.createElement('div');
+                    heart.classList.add('floating-heart');
+                    heart.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.fontSize = (Math.random() * 18 + 14) + 'px';
+                    heart.style.animationDuration = (Math.random() * 4 + 4) + 's';
+                    
+                    container.appendChild(heart);
+                    setTimeout(() => heart.remove(), 8000);
+                } catch (e) {}
+            }, 500);
+        }
+
+        /**
+         * ฟังก์ชันทำให้ปุ่มที่ 2 วิ่งหนี และขยายปุ่มที่ 1 ให้ใหญ่ขึ้นเรื่อยๆ
+         */
+        function moveButton(slidePrefix) {
+            try {
+                const noBtn = document.getElementById(`${slidePrefix}-noBtn`);
+                const yesBtn = document.getElementById(`${slidePrefix}-yesBtn`);
+                const hintText = document.getElementById(`${slidePrefix}-hint`);
+                const emojiEl = document.getElementById(slidePrefix === 's1' ? 'emoji-1' : 'emoji-3');
+
+                const state = buttonStates[slidePrefix];
+                state.count++;
+
+                // เปลี่ยนอิโมจิและข้อความอ้อน
+                if (emojiEl) emojiEl.innerText = emojis[state.count % emojis.length];
+                if (hintText) hintText.innerText = pleads[(state.count - 1) % pleads.length];
+
+                // ขยายปุ่มที่ 1 ให้ใหญ่ขึ้นเรื่อยๆ
+                state.scale += 0.16;
+                if (state.scale > 2.0) state.scale = 2.0; // จำกัดไม่ให้ล้นจอเกินไป
+                yesBtn.style.transform = `scale(${state.scale})`;
+
+                // ย้ายตำแหน่งปุ่มที่ 2 ไปทั่วหน้าจอ
+                const btnRect = noBtn.getBoundingClientRect();
+                noBtn.style.position = 'fixed';
+
+                const maxX = Math.max(20, window.innerWidth - btnRect.width - 20);
+                const maxY = Math.max(20, window.innerHeight - btnRect.height - 20);
+
+                const randomX = Math.max(20, Math.floor(Math.random() * maxX));
+                const randomY = Math.max(20, Math.floor(Math.random() * maxY));
+
+                noBtn.style.left = randomX + 'px';
+                noBtn.style.top = randomY + 'px';
+            } catch (error) {
+                console.error("Error moving button:", error);
+            }
+        }
+
+        /**
+         * ฟังก์ชันเปลี่ยนสไลด์ (0 -> 1 -> 2 -> 3 -> 4)
+         */
+        function goToSlide(slideNumber) {
+            // ซ่อนทุกสไลด์และซ่อนปุ่มวิ่งหนีที่อาจลอยค้างอยู่
+            document.querySelectorAll('.slide-section').forEach(el => el.classList.add('hidden'));
+            const s1No = document.getElementById('s1-noBtn');
+            const s3No = document.getElementById('s3-noBtn');
+            const progressDots = document.getElementById('progress-dots');
+            if (s1No) s1No.style.display = 'none';
+            if (s3No) s3No.style.display = 'none';
+
+            // แสดงแถบจุดบอกลำดับสไลด์เมื่อเข้าสู่สไลด์ 1-4
+            if (progressDots) {
+                if (slideNumber >= 1) {
+                    progressDots.classList.remove('hidden');
+                } else {
+                    progressDots.classList.add('hidden');
+                }
+            }
+
+            // แสดงสไลด์เป้าหมาย
+            const targetSlide = document.getElementById(`slide-${slideNumber}`);
+            if (targetSlide) {
+                targetSlide.classList.remove('hidden');
+            }
+
+            // หากไปสไลด์ที่ 1 หรือ 3 ให้แสดงปุ่มที่ 2 ของสไลด์นั้นๆ
+            if (slideNumber === 1 && s1No) {
+                s1No.style.display = 'inline-block';
+            }
+            if (slideNumber === 3 && s3No) {
+                s3No.style.display = 'inline-block';
+            }
+
+            // อัปเดตจุดบอกลำดับสไลด์ด้านบน
+            for (let i = 1; i <= 4; i++) {
+                const dot = document.getElementById(`dot-${i}`);
+                if (i === slideNumber) {
+                    dot.classList.remove('w-2', 'bg-pink-200');
+                    dot.classList.add('w-8', 'bg-rose-500');
+                } else {
+                    dot.classList.remove('w-8', 'bg-rose-500');
+                    dot.classList.add('w-2', 'bg-pink-200');
+                }
+            }
+
+            // ถ้าถึงสไลด์ที่ 4 ให้จุดพลุฉลอง
+            if (slideNumber === 4) {
+                fireConfetti();
+            }
+        }
+
+        /**
+         * บันทึกข้อความจากสไลด์ที่ 2 แล้วไปสไลด์ที่ 3
+         */
+        function saveFeedbackAndNext() {
+            const feedbackVal = document.getElementById('feedback-input').value.trim();
+            savedFeedbackText = feedbackVal || "(ไม่ได้พิมพ์ข้อความเพิ่มเติม)";
+            // บันทึกลง LocalStorage เผื่อไว้ด้วย
+            localStorage.setItem('tong_feedback', savedFeedbackText);
+            goToSlide(3);
+        }
+
+        /**
+         * ส่งข้อความไปยังอีเมล natthawutsuprom4@gmail.com
+         * ใช้เทคนิคส่งผ่าน Hidden Form + Iframe เพื่อเลี่ยงปัญหา CORS/Sandbox Block
+         * พร้อมแสดงการ์ดสรุปให้คัดลอกส่งทางแชทได้ทันที
+         */
+        function sendToEmail() {
+            const giftInput = document.getElementById('gift-input').value.trim();
+            const statusBox = document.getElementById('status-box');
+            const sendBtn = document.getElementById('sendEmailBtn');
+            const backupCard = document.getElementById('backup-card');
+            const summaryPreview = document.getElementById('summary-preview');
+
+            if (!giftInput) {
+                statusBox.className = "mt-4 p-3 rounded-2xl text-sm font-medium bg-amber-100 text-amber-700";
+                statusBox.innerText = "พิมพ์บอกของขวัญที่พี่อยากได้ก่อนนะค้าบ 🥺";
+                statusBox.classList.remove('hidden');
+                return;
+            }
+
+            const feedbackToSend = savedFeedbackText || localStorage.getItem('tong_feedback') || "(ไม่ได้พิมพ์ข้อความเพิ่มเติม)";
+            
+            // นำข้อมูลใส่ลงในฟอร์มลับแล้วกดส่งเข้า FormSubmit ทันที
+            document.getElementById('form-feedback').value = feedbackToSend;
+            document.getElementById('form-gift').value = giftInput;
+            document.getElementById('real-email-form').submit();
+
+            // อัปเดต UI แจ้งเตือนทันที
+            sendBtn.disabled = true;
+            sendBtn.innerHTML = `<span>ส่งข้อความให้ต้องเรียบร้อย 💖</span>`;
+
+            statusBox.className = "mt-4 p-3.5 rounded-2xl text-sm font-semibold bg-emerald-100 text-emerald-700 border border-emerald-200 text-left";
+            statusBox.innerHTML = `
+                ✅ ส่งข้อมูลไปยังระบบเมลของต้องแล้วครับ!<br>
+                <span class="text-xs font-normal text-emerald-800 block mt-1">
+                * หมายเหตุสำหรับต้อง: หากยังไม่เห็นในกล่องขาเข้า ให้ลองเช็กในโฟลเดอร์ <b>จดหมายขยะ (Spam)</b> หรือกดปุ่ม <b>Activate Form</b> ในอีเมลจาก FormSubmit 1 ครั้งนะครับ
+                </span>
+            `;
+            statusBox.classList.remove('hidden');
+
+            // แสดงการ์ดสรุปข้อความเผื่อพี่ฟ้าใสกดคัดลอกส่งให้ทางแชทด้วย
+            summaryPreview.innerText = `สิ่งที่อยากบอกต้อง: ${feedbackToSend}\nของขวัญที่อยากได้: ${giftInput}`;
+            backupCard.classList.remove('hidden');
+
+            fireConfetti();
+        }
+
+        /**
+         * ฟังก์ชันคัดลอกข้อความสรุปลงคลิปบอร์ด
+         */
+        function copySummaryText() {
+            const textToCopy = document.getElementById('summary-preview').innerText;
+            const copyBtn = document.getElementById('copyBtn');
+            
+            const tempTextarea = document.createElement("textarea");
+            tempTextarea.value = textToCopy;
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempTextarea);
+
+            copyBtn.innerText = "คัดลอกเรียบร้อย! นำไปวางในแชทได้เลย 🥰";
+            copyBtn.classList.add("bg-emerald-100", "text-emerald-700", "border-emerald-300");
+        }
+
+        /**
+         * ยิงพลุ Confetti ฉลอง
+         */
+        function fireConfetti() {
+            if (typeof confetti !== 'function') return;
+            confetti({
+                particleCount: 80,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#ff4d6d', '#ff758f', '#ffb3c1', '#ffd166']
+            });
+        }
+
+        window.onload = () => {
+            createFloatingHearts();
+        };
+    </script>
+</body>
+</html>
